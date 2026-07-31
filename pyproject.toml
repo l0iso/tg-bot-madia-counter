@@ -1,0 +1,10 @@
+[project]
+name = "tg-bot-madia-counter"
+version = "0.1.0"
+description = "Telegram bot that counts media (photos/videos) sent to a group and keeps a points leaderboard"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aiogram>=3.10,<4",
+    "python-dotenv>=1.0",
+]
