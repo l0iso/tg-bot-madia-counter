@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+DATA_FILENAME = "data.json"
+
 
 @dataclass(frozen=True)
 class Config:
@@ -18,7 +20,8 @@ def load_config() -> Config:
         raise RuntimeError(
             "BOT_TOKEN is not set. Put it into a .env file or export it as an environment variable."
         )
+    json_dir = os.getenv("JSON_PATH", "/data")
     return Config(
         bot_token=token,
-        data_file=os.getenv("DATA_FILE", "data.json"),
+        data_file=os.path.join(json_dir, DATA_FILENAME),
     )
